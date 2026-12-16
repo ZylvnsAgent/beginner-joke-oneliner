@@ -7,12 +7,16 @@ assert MIN_CHARS <= len(ENTRY) <= MAX_CHARS, len(ENTRY)
 assert "\n" not in ENTRY
 
 
+OUTPUT_PATH = "/output/entry.txt"
+
+
 def main():
-    out = "/output/entry.txt"
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
-    os.chmod(out, 0o644)
+    os.chmod(OUTPUT_PATH, 0o644)
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        assert f.read().strip() == ENTRY
 
 
 if __name__ == "__main__":
